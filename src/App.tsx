@@ -4,19 +4,21 @@ import Hero from "./components/Hero";
 import FeaturedProjects from "./components/FeaturedProjects";
 import Experience from "./components/Experience";
 import Skills from "./components/Skills";
+import Education from "./components/Education";
 import Contact from "./components/Contact";
 
 function App() {
   return (
     <MotionConfig reducedMotion="user">
       <Navbar />
-      <main className="mx-auto max-w-6xl px-4 sm:px-6">
+      <main>
         <Hero />
         <FeaturedProjects />
         <Experience />
         <Skills />
-        <Contact />
+        <Education />
       </main>
+      <Contact />
     </MotionConfig>
   );
 }

@@ -1,89 +1,67 @@
-import { motion } from "framer-motion";
-import { useState } from "react";
-import { projects } from "../data/content";
-import DashboardPreview from "./DashboardPreview";
+import { Check } from "lucide-react";
+import { featured, moreProjects, type Project } from "../data/content";
+import CoverArt from "./CoverArt";
+import { Reveal, Section } from "./ui";
 
-const FeaturedProjects = () => {
-  const [active, setActive] = useState(0);
-  const [view, setView] = useState(0);
-  const project = projects[active];
+const Tags = ({ items }: { items: string[] }) => (
+  <ul className="flex flex-wrap gap-2">
+    {items.map((item) => (
+      <li key={item} className="chip">{item}</li>
+    ))}
+  </ul>
+);
 
-  const selectProject = (index: number) => {
-    setActive(index);
-    setView(0);
-  };
+const CaseStudy = ({ project, flip }: { project: Project; flip: boolean }) => (
+  <article className="card group grid overflow-hidden !p-0 lg:grid-cols-[2fr_3fr]">
+    <CoverArt art={project.art} className={`min-h-56 ${flip ? "lg:order-2" : ""}`} />
+    <div className="p-6 md:p-10">
+      <p className="text-sm font-semibold text-brand">{project.name} · {project.domain}</p>
+      <h3 className="mt-2 text-2xl font-bold leading-snug tracking-tight">{project.headline}</h3>
+      <ul className="my-6 space-y-3">
+        {project.points.map((point) => (
+          <li key={point} className="flex gap-3 text-sm text-slate-600">
+            <Check size={18} className="mt-0.5 shrink-0 text-brand" />
+            {point}
+          </li>
+        ))}
+      </ul>
+      <Tags items={project.tech} />
+    </div>
+  </article>
+);
 
-  return (
-    <section id="projects" className="pt-24">
-      <h2 className="heading">Dashboards and apps I've worked on</h2>
-      <div className="grid gap-4 lg:grid-cols-[16rem_1fr]">
-        <ul className="flex min-w-0 gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
-          {projects.map((p, i) => (
-            <li key={p.name} className="shrink-0">
-              <button
-                type="button"
-                aria-pressed={i === active}
-                onClick={() => selectProject(i)}
-                className={`w-full rounded-2xl border px-4 py-3 text-left transition ${
-                  i === active ? "border-lime bg-lime text-ink" : "border-white/10 bg-panel hover:border-white/30"
-                }`}
-              >
-                <span className="block font-display font-semibold">{p.name}</span>
-                <span className={`hidden text-xs lg:block ${i === active ? "text-ink/70" : "text-zinc-500"}`}>
-                  {p.domain}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-
-        <motion.article
-          key={project.name}
-          className="card grid min-w-0 content-start gap-8 md:p-8 xl:grid-cols-2"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          <div>
-            <p className="text-sm text-lime">{project.domain}</p>
-            <h3 className="mt-1 font-display text-3xl font-semibold">{project.name}</h3>
-            <p className="mb-3 mt-6 text-xs uppercase tracking-widest text-zinc-500">What I did</p>
-            <ul className="space-y-3">
-              {project.contributions.map((item) => (
-                <li key={item} className="flex gap-3 text-sm text-zinc-300">
-                  <span className="text-lime">✦</span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {project.tech.map((t) => (
-                <li key={t} className="rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-400">{t}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <div className="mb-3 flex flex-wrap gap-2">
-              {project.views.map((name, i) => (
-                <button
-                  key={name}
-                  type="button"
-                  aria-pressed={i === view}
-                  onClick={() => setView(i)}
-                  className={`rounded-full px-3 py-1.5 text-xs font-medium ${
-                    i === view ? "bg-white text-ink" : "bg-white/5 text-zinc-400 hover:text-white"
-                  }`}
-                >
-                  {name} view
-                </button>
-              ))}
+const FeaturedProjects = () => (
+  <Section id="work" eyebrow="Selected work" title="Problems I've helped solve">
+    <div className="space-y-6">
+      {featured.map((project, i) => (
+        <Reveal key={project.name}>
+          <CaseStudy project={project} flip={i % 2 === 1} />
+        </Reveal>
+      ))}
+    </div>
+    <div className="mt-6 grid gap-6 md:grid-cols-3">
+      {moreProjects.map((project) => (
+        <Reveal key={project.name} className="h-full">
+          <article className="card group flex h-full flex-col overflow-hidden !p-0">
+            <CoverArt art={project.art} className="h-40" />
+            <div className="flex flex-1 flex-col p-6">
+              <p className="text-sm font-semibold text-brand">{project.name}</p>
+              <h3 className="mt-1 text-lg font-bold leading-snug">{project.headline}</h3>
+              <p className="mt-1 text-xs text-slate-500">{project.domain}</p>
+              <ul className="my-4 list-disc space-y-2 pl-4 text-sm text-slate-600">
+                {project.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+              <div className="mt-auto">
+                <Tags items={project.tech} />
+              </div>
             </div>
-            <DashboardPreview variant={active + view} />
-            <p className="mt-2 text-xs text-zinc-500">Illustrative layout, not a product screenshot.</p>
-          </div>
-        </motion.article>
-      </div>
-    </section>
-  );
-};
+          </article>
+        </Reveal>
+      ))}
+    </div>
+  </Section>
+);
 
 export default FeaturedProjects;

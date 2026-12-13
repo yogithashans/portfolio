@@ -4,7 +4,7 @@ import { Github, Linkedin, Mail, Phone, Send } from "lucide-react";
 import { profile } from "../data/content";
 
 const field =
-  "w-full rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-lime focus:outline-none focus:ring-1 focus:ring-lime";
+  "w-full rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-indigo-300 focus:outline-none focus:ring-1 focus:ring-indigo-300";
 
 const links = [
   { label: profile.email, href: `mailto:${profile.email}`, Icon: Mail },
@@ -36,13 +36,13 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="pt-24">
-      <div className="card grid gap-12 md:p-10 lg:grid-cols-2">
+    <section id="contact" className="mt-24 bg-slate-950 text-white">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 lg:grid-cols-2">
         <div>
           <h2 className="font-display text-4xl font-semibold leading-tight md:text-5xl">
-            Let's build something <span className="text-lime">great.</span>
+            Let's build something <span className="text-indigo-300">great.</span>
           </h2>
-          <p className="mt-5 max-w-md text-zinc-400">
+          <p className="mt-5 max-w-md text-slate-400">
             Hiring for React, React Native or a full stack team where I can grow? I'd love to hear
             from you.
           </p>
@@ -53,7 +53,7 @@ const Contact = () => {
                   href={href}
                   target={href.startsWith("http") ? "_blank" : undefined}
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 break-all text-zinc-300 transition-colors hover:text-white"
+                  className="inline-flex items-center gap-3 break-all text-slate-300 transition-colors hover:text-white"
                 >
                   <span className="rounded-full bg-white/10 p-2">
                     <Icon size={16} />
@@ -81,7 +81,7 @@ const Contact = () => {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-lime px-6 py-3 font-semibold text-ink transition hover:brightness-110 disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 font-semibold text-white transition hover:brightness-125 disabled:opacity-50"
           >
             <Send size={16} />
             {status === "sending" ? "Sending…" : "Send message"}
@@ -92,7 +92,7 @@ const Contact = () => {
           </p>
         </form>
       </div>
-      <p className="py-8 text-center text-sm text-zinc-500">
+      <p className="py-8 text-center text-sm text-slate-500">
         © {new Date().getFullYear()} {profile.name}
       </p>
     </section>

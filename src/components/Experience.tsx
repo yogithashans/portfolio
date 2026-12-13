@@ -1,38 +1,22 @@
-import { motion } from "framer-motion";
 import { experiences } from "../data/content";
+import { Reveal, Section } from "./ui";
 
 const Experience = () => (
-  <section id="experience" className="pt-24">
-    <h2 className="heading">Experience</h2>
-    <ol className="space-y-4">
+  <Section id="experience" eyebrow="Experience" title="Where I've worked">
+    <ol className="border-l-2 border-slate-900/10">
       {experiences.map((job) => (
-        <motion.li
-          key={job.company}
-          className="card grid gap-4 md:grid-cols-[1fr_2fr] md:gap-10 md:p-8"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <div>
-            <p className="text-sm text-lime">{job.period}</p>
-            <h3 className="mt-1 font-display text-xl font-semibold">{job.company}</h3>
-            <p className="text-sm text-zinc-500">{job.title}</p>
-          </div>
-          <div>
-            <p className="font-medium">{job.summary}</p>
-            <ul className="mt-3 space-y-2">
-              {job.points.map((point) => (
-                <li key={point} className="flex gap-3 text-sm text-zinc-400">
-                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-zinc-500" />
-                  {point}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </motion.li>
+        <li key={job.company} className="relative pb-10 pl-8 last:pb-0">
+          <span aria-hidden className="absolute -left-[9px] top-1.5 h-4 w-4 rounded-full border-4 border-paper bg-brand" />
+          <Reveal>
+            <p className="text-sm font-semibold text-brand">{job.period}</p>
+            <h3 className="mt-1 text-xl font-bold">{job.company}</h3>
+            <p className="text-sm text-slate-500">{job.title}</p>
+            <p className="mt-2 max-w-3xl text-slate-600">{job.summary}</p>
+          </Reveal>
+        </li>
       ))}
     </ol>
-  </section>
+  </Section>
 );
 
 export default Experience;
