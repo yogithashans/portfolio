@@ -1,21 +1,15 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { projects } from "../data/content";
-import DashboardPreview from "./DashboardPreview";
+import ProjectSpotlight from "./ProjectSpotlight";
 
 const FeaturedProjects = () => {
   const [active, setActive] = useState(0);
-  const [view, setView] = useState(0);
   const project = projects[active];
-
-  const selectProject = (index: number) => {
-    setActive(index);
-    setView(0);
-  };
 
   return (
     <section id="projects" className="pt-24">
-      <h2 className="heading">Dashboards and apps I've worked on</h2>
+      <h2 className="heading">Work that shows what I can do</h2>
       <div className="grid gap-4 lg:grid-cols-[16rem_1fr]">
         <ul className="flex min-w-0 gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
           {projects.map((p, i) => (
@@ -23,7 +17,7 @@ const FeaturedProjects = () => {
               <button
                 type="button"
                 aria-pressed={i === active}
-                onClick={() => selectProject(i)}
+                onClick={() => setActive(i)}
                 className={`w-full rounded-2xl border px-4 py-3 text-left transition ${
                   i === active ? "border-lime bg-lime text-ink" : "border-white/10 bg-panel hover:border-white/30"
                 }`}
@@ -46,7 +40,7 @@ const FeaturedProjects = () => {
           <div>
             <p className="text-sm text-lime">{project.domain}</p>
             <h3 className="mt-1 font-display text-3xl font-semibold">{project.name}</h3>
-            <p className="mb-3 mt-6 text-xs uppercase tracking-widest text-zinc-500">What I did</p>
+            <p className="mb-3 mt-6 text-xs uppercase tracking-widest text-zinc-500">What I delivered</p>
             <ul className="space-y-3">
               {project.contributions.map((item) => (
                 <li key={item} className="flex gap-3 text-sm text-zinc-300">
@@ -61,25 +55,7 @@ const FeaturedProjects = () => {
               ))}
             </ul>
           </div>
-          <div>
-            <div className="mb-3 flex flex-wrap gap-2">
-              {project.views.map((name, i) => (
-                <button
-                  key={name}
-                  type="button"
-                  aria-pressed={i === view}
-                  onClick={() => setView(i)}
-                  className={`rounded-full px-3 py-1.5 text-xs font-medium ${
-                    i === view ? "bg-white text-ink" : "bg-white/5 text-zinc-400 hover:text-white"
-                  }`}
-                >
-                  {name} view
-                </button>
-              ))}
-            </div>
-            <DashboardPreview variant={active + view} />
-            <p className="mt-2 text-xs text-zinc-500">Illustrative layout, not a product screenshot.</p>
-          </div>
+          <ProjectSpotlight project={project} />
         </motion.article>
       </div>
     </section>
