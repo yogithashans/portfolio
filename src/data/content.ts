@@ -19,100 +19,182 @@ export const yearsOfExperience = Math.floor(
 );
 
 export const highlights = [
-  { title: "Built solo", text: "The Admin dashboard for Blackdart's AI-powered data platform." },
+  { title: "End to end", text: "Owned Blackdart's Admin and Customer dashboards, from wireframe to integration." },
   { title: "Took ownership", text: "Started on GeneAura's dashboards as a developer and went on to own them." },
   { title: "30% faster", text: "Development speed, thanks to reusable components I created." },
   { title: "Real time", text: "Live updates with Pusher JS and WebSockets, with no page refresh." },
 ];
 
-export type Art = "course" | "data" | "health" | "fleet" | "commerce" | "commute" | "ai";
-
 export type Project = {
   name: string;
   domain: string;
-  art: Art;
-  headline: string;
-  points: string[];
+  spotlight: string;
+  strengths: string[];
+  contributions: string[];
   tech: string[];
 };
 
-export const featured: Project[] = [
+export const projects: Project[] = [
   {
     name: "Skolasti",
-    domain: "EdTech · Course platform",
-    art: "course",
-    headline: "Plan-based feature access from a single control point",
-    points: [
-      "Implementing a centralised feature flag system with Higher-Order Components across the whole application",
-      "Developing responsive, cross-platform UI components in a shared Tamagui design system",
-      "Managing learner and coach state with Redux, and media uploads with Azure Blob Storage",
+    domain: "Online course platform",
+    spotlight: "Every plan gets the right features, controlled from one place.",
+    strengths: [
+      "Feature flags",
+      "Design system",
+      "Cross-platform"
     ],
-    tech: ["React", "Tamagui", "Redux", "REST APIs", "Jest", "Azure Blob"],
+    contributions: [
+      "Implementing a central feature flag system with Higher-Order Components for plan-based access",
+      "Developing responsive, cross-platform UI in a shared Tamagui design system",
+      "Handling media and file uploads with Azure Blob Storage"
+    ],
+    tech: [
+      "React",
+      "Tamagui",
+      "Redux",
+      "REST APIs",
+      "Jest",
+      "Azure Blob"
+    ]
   },
   {
     name: "Blackdart",
-    domain: "AI · Enterprise dashboard",
-    art: "data",
-    headline: "I built the Admin dashboard for real-time data monitoring",
-    points: [
-      "Built the Admin dashboard, updating live with Pusher JS",
-      "Worked on the Customer dashboard with GraphQL data",
-      "Optimised large datasets with memoisation, lazy loading and efficient state management",
-      "Validated AI-generated code and improved its quality through prompt engineering",
+    domain: "AI-powered enterprise dashboard",
+    spotlight: "I owned the Admin and Customer dashboards, from wireframe to integration.",
+    strengths: [
+      "Ownership",
+      "Wireframes to integration",
+      "Real-time"
     ],
-    tech: ["React", "TypeScript", "Tailwind", "Redux", "GraphQL", "Vite"],
+    contributions: [
+      "Owned the Admin and Customer dashboards, working on the user flows and wireframes",
+      "Integrated GraphQL APIs, with instant updates through Pusher JS and no page refresh",
+      "Kept large datasets fast with memoisation, lazy loading and efficient state management",
+      "Validated AI-generated code and improved its quality through prompt engineering"
+    ],
+    tech: [
+      "React",
+      "TypeScript",
+      "Tailwind",
+      "Redux",
+      "GraphQL",
+      "Vite"
+    ]
   },
   {
     name: "GeneAura",
     domain: "Healthcare · Genetics lab",
-    art: "health",
-    headline: "From building the dashboards to owning them",
-    points: [
-      "Developed Admin, Customer and Partner dashboards, and later took ownership of all of them",
-      "Implemented role-based access control for secure, granular permissions",
-      "Integrated GraphQL with backend-driven sorting and pagination, fully responsive on mobile",
+    spotlight: "I started by building these dashboards and went on to own them.",
+    strengths: [
+      "Ownership",
+      "Access control",
+      "Responsive"
     ],
-    tech: ["React", "TypeScript", "Tailwind", "Redux", "GraphQL", "Framer Motion"],
+    contributions: [
+      "Developed Admin, Customer and Partner dashboards, and later took ownership of all of them",
+      "Secured each role with role-based access control",
+      "Integrated GraphQL with backend-driven sorting and pagination",
+      "Made the Customer and Partner views fully mobile-responsive"
+    ],
+    tech: [
+      "React",
+      "TypeScript",
+      "Tailwind",
+      "Redux",
+      "GraphQL",
+      "Framer Motion"
+    ]
+  },
+  {
+    name: "NTL Management Suite",
+    domain: "Corporate transport",
+    spotlight: "One transport product, on the web and on the phone.",
+    strengths: [
+      "Web + mobile",
+      "Maps",
+      "APIs"
+    ],
+    contributions: [
+      "Designed responsive web interfaces with React and Redux",
+      "Added location selection with Google Maps",
+      "Contributed to the Android and iOS apps with React Native"
+    ],
+    tech: [
+      "React",
+      "React Native",
+      "TypeScript",
+      "Redux",
+      "MUI",
+      "Ant Design"
+    ]
   },
   {
     name: "Splendid",
     domain: "Influencer commerce",
-    art: "commerce",
-    headline: "Connecting brands with social platforms",
-    points: [
-      "Worked on the admin dashboard",
-      "Implemented OAuth for Instagram, Facebook and YouTube",
-      "Contributed to the brand dashboard and optimised API integrations",
+    spotlight: "Brands and social platforms, connected in one product.",
+    strengths: [
+      "OAuth",
+      "Admin tools",
+      "API tuning"
     ],
-    tech: ["React", "TypeScript", "Redux", "Bootstrap", "OAuth"],
-  },
-];
-
-export const moreProjects: Project[] = [
-  {
-    name: "NTL Management Suite",
-    domain: "Corporate transport",
-    art: "fleet",
-    headline: "Web and mobile for transport operations",
-    points: ["React web interfaces with Google Maps location selection", "Contributed to React Native apps for Android and iOS"],
-    tech: ["React", "React Native", "MUI", "Ant Design"],
+    contributions: [
+      "Implemented OAuth sign-in for Instagram, Facebook and YouTube",
+      "Worked on the admin and brand dashboards",
+      "Optimised API integrations"
+    ],
+    tech: [
+      "React",
+      "TypeScript",
+      "Redux",
+      "Bootstrap",
+      "OAuth"
+    ]
   },
   {
     name: "SafeCommute",
     domain: "Employee transportation",
-    art: "commute",
-    headline: "Modules designed to be reused",
-    points: ["Built scalable front-end modules on GraphQL and REST", "Reusable components improved development speed by 30%"],
-    tech: ["React", "TypeScript", "Redux", "GraphQL"],
+    spotlight: "Build a component once, reuse it everywhere.",
+    strengths: [
+      "Reusability",
+      "Scalability",
+      "30% faster"
+    ],
+    contributions: [
+      "Created reusable components that improved development speed by 30%",
+      "Built scalable front-end modules",
+      "Integrated GraphQL and REST APIs"
+    ],
+    tech: [
+      "React",
+      "TypeScript",
+      "Redux",
+      "Bootstrap",
+      "GraphQL"
+    ]
   },
   {
     name: "Witmer",
     domain: "Real-time AI application",
-    art: "ai",
-    headline: "Context-aware AI features in real time",
-    points: ["Dynamic UI over WebSockets with integrated AI services", "Automated testing with Playwright and Selenium"],
-    tech: ["React", "WebSockets", "Playwright", "Selenium"],
-  },
+    spotlight: "AI that responds to context, as it happens.",
+    strengths: [
+      "AI services",
+      "WebSockets",
+      "Test automation"
+    ],
+    contributions: [
+      "Built dynamic UI and real-time features with WebSockets",
+      "Integrated AI services for context-aware functionality",
+      "Automated testing with Playwright and Selenium"
+    ],
+    tech: [
+      "React",
+      "TypeScript",
+      "WebSockets",
+      "Playwright",
+      "Selenium"
+    ]
+  }
 ];
 
 export const experiences = [

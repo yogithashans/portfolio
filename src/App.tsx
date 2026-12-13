@@ -4,7 +4,7 @@ import Hero from "./components/Hero";
 import FeaturedProjects from "./components/FeaturedProjects";
 import Experience from "./components/Experience";
 import Skills from "./components/Skills";
-import Education from "./components/Education";
+// import Education from "./components/Education";
 import Contact from "./components/Contact";
 
 function App() {
@@ -16,7 +16,7 @@ function App() {
         <FeaturedProjects />
         <Experience />
         <Skills />
-        <Education />
+        {/* <Education /> */}
       </main>
       <Contact />
     </MotionConfig>
