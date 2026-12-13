@@ -4,7 +4,7 @@ import { Github, Linkedin, Mail, Phone, Send } from "lucide-react";
 import { profile } from "../data/content";
 
 const field =
-  "w-full rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-lime focus:outline-none focus:ring-1 focus:ring-lime";
+  "w-full rounded-lg border border-fg/15 bg-fg/5 px-4 py-3 text-sm text-fg placeholder:text-faint focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent";
 
 const links = [
   { label: profile.email, href: `mailto:${profile.email}`, Icon: Mail },
@@ -40,9 +40,9 @@ const Contact = () => {
       <div className="card grid gap-12 md:p-10 lg:grid-cols-2">
         <div>
           <h2 className="font-display text-4xl font-semibold leading-tight md:text-5xl">
-            Let's build something <span className="text-lime">great.</span>
+            Let's build something <span className="text-accent">great.</span>
           </h2>
-          <p className="mt-5 max-w-md text-zinc-400">
+          <p className="mt-5 max-w-md text-muted">
             Hiring for React, React Native or a full stack team where I can grow? I'd love to hear
             from you.
           </p>
@@ -53,9 +53,9 @@ const Contact = () => {
                   href={href}
                   target={href.startsWith("http") ? "_blank" : undefined}
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 break-all text-zinc-300 transition-colors hover:text-white"
+                  className="inline-flex items-center gap-3 break-all text-soft transition-colors hover:text-fg"
                 >
-                  <span className="rounded-full bg-white/10 p-2">
+                  <span className="rounded-full bg-fg/10 p-2">
                     <Icon size={16} />
                   </span>
                   {label}
@@ -81,18 +81,18 @@ const Contact = () => {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-lime px-6 py-3 font-semibold text-ink transition hover:brightness-110 disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-onaccent transition hover:brightness-110 disabled:opacity-50"
           >
             <Send size={16} />
             {status === "sending" ? "Sending…" : "Send message"}
           </button>
           <p aria-live="polite" className="text-center text-sm">
-            {status === "success" && <span className="text-green-400">Message sent successfully!</span>}
-            {status === "error" && <span className="text-red-400">Couldn't send. Please email me directly.</span>}
+            {status === "success" && <span className="text-green-700 dark:text-green-400">Message sent successfully!</span>}
+            {status === "error" && <span className="text-red-600 dark:text-red-400">Couldn't send. Please email me directly.</span>}
           </p>
         </form>
       </div>
-      <p className="py-8 text-center text-sm text-zinc-500">
+      <p className="py-8 text-center text-sm text-faint">
         © {new Date().getFullYear()} {profile.name}
       </p>
     </section>

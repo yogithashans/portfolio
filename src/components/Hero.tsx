@@ -27,27 +27,27 @@ const Hero = () => (
     <Tile className="relative overflow-hidden md:col-span-3 md:row-span-2 md:p-10">
       <div aria-hidden className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-iris/30 blur-3xl" />
       <div className="relative flex h-full flex-col justify-between gap-8">
-        <p className="inline-flex items-center gap-2 self-start rounded-full border border-white/10 px-3 py-1 text-sm text-zinc-300">
+        <p className="inline-flex items-center gap-2 self-start rounded-full border border-fg/10 px-3 py-1 text-sm text-soft">
           <span className="relative flex h-2 w-2">
-            <span className="absolute h-full w-full animate-ping rounded-full bg-lime opacity-70" />
-            <span className="relative h-2 w-2 rounded-full bg-lime" />
+            <span className="absolute h-full w-full animate-ping rounded-full bg-accent opacity-70" />
+            <span className="relative h-2 w-2 rounded-full bg-accent" />
           </span>
           React · React Native · growing into full stack
         </p>
         <div>
           <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-            Complex data in. <span className="text-lime">Clear screens</span> out.
+            Complex data in. <span className="text-accent">Clear screens</span> out.
           </h1>
-          <p className="mt-5 max-w-xl text-zinc-400">
+          <p className="mt-5 max-w-xl text-muted">
             React and React Native developer building web and mobile products, now growing into
             full stack.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:bg-lime">
+          <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm font-semibold text-page transition hover:bg-accent hover:text-onaccent">
             View my work <ArrowDown size={16} />
           </a>
-          <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold transition hover:border-white">
+          <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-fg/15 px-6 py-3 text-sm font-semibold transition hover:border-fg">
             Get in touch <ArrowUpRight size={16} />
           </a>
         </div>
@@ -60,14 +60,14 @@ const Hero = () => (
         alt={profile.name}
         className="absolute inset-0 h-full w-full origin-[48%_34%] scale-125 object-cover"
       />
-      <p className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-ink/80 px-3 py-1.5 text-xs backdrop-blur">
-        <MapPin size={13} className="text-lime" /> {profile.location}
+      <p className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-page/80 px-3 py-1.5 text-xs backdrop-blur">
+        <MapPin size={13} className="text-accent" /> {profile.location}
       </p>
     </Tile>
 
     <Tile delay={0.14}>
       <p className="font-display text-5xl font-semibold">{yearsOfExperience}+</p>
-      <p className="mt-2 text-sm text-zinc-400">Years building software</p>
+      <p className="mt-2 text-sm text-muted">Years building software</p>
     </Tile>
     <Tile className="!border-transparent !bg-lime text-ink" delay={0.18}>
       <p className="font-display text-5xl font-semibold">30%</p>
@@ -85,7 +85,7 @@ const Hero = () => (
           aria-label={label}
           target={href.startsWith("http") ? "_blank" : undefined}
           rel="noopener noreferrer"
-          className="rounded-full border border-white/10 p-3 transition hover:-translate-y-1 hover:border-lime hover:text-lime"
+          className="rounded-full border border-fg/10 p-3 transition hover:-translate-y-1 hover:border-accent hover:text-accent"
         >
           <Icon size={20} />
         </a>
@@ -97,8 +97,8 @@ const Hero = () => (
         {[0, 1].map((copy) => (
           <ul key={copy} aria-hidden={copy === 1} className="flex">
             {stack.map((item) => (
-              <li key={item} className="flex items-center gap-8 pr-8 font-display text-lg text-zinc-300">
-                {item} <span className="text-lime">✦</span>
+              <li key={item} className="flex items-center gap-8 pr-8 font-display text-lg text-soft">
+                {item} <span className="text-accent">✦</span>
               </li>
             ))}
           </ul>

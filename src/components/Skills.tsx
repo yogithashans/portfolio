@@ -9,7 +9,7 @@ const Skills = () => (
           <h3 className="mb-4 font-display text-lg font-semibold">{category}</h3>
           <ul className="flex flex-wrap gap-2">
             {items.map((item) => (
-              <li key={item} className="rounded-full bg-white/5 px-3 py-1.5 text-sm text-zinc-300">{item}</li>
+              <li key={item} className="rounded-full bg-fg/5 px-3 py-1.5 text-sm text-soft">{item}</li>
             ))}
           </ul>
         </div>

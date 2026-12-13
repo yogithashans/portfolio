@@ -19,11 +19,11 @@ const FeaturedProjects = () => {
                 aria-pressed={i === active}
                 onClick={() => setActive(i)}
                 className={`w-full rounded-2xl border px-4 py-3 text-left transition ${
-                  i === active ? "border-lime bg-lime text-ink" : "border-white/10 bg-panel hover:border-white/30"
+                  i === active ? "border-accent bg-accent text-onaccent" : "border-fg/10 bg-panel hover:border-fg/30"
                 }`}
               >
                 <span className="block font-display font-semibold">{p.name}</span>
-                <span className={`hidden text-xs lg:block ${i === active ? "text-ink/70" : "text-zinc-500"}`}>
+                <span className={`hidden text-xs lg:block ${i === active ? "text-onaccent/70" : "text-faint"}`}>
                   {p.domain}
                 </span>
               </button>
@@ -38,20 +38,20 @@ const FeaturedProjects = () => {
           animate={{ opacity: 1, y: 0 }}
         >
           <div>
-            <p className="text-sm text-lime">{project.domain}</p>
+            <p className="text-sm text-accent">{project.domain}</p>
             <h3 className="mt-1 font-display text-3xl font-semibold">{project.name}</h3>
-            <p className="mb-3 mt-6 text-xs uppercase tracking-widest text-zinc-500">What I delivered</p>
+            <p className="mb-3 mt-6 text-xs uppercase tracking-widest text-faint">What I delivered</p>
             <ul className="space-y-3">
               {project.contributions.map((item) => (
-                <li key={item} className="flex gap-3 text-sm text-zinc-300">
-                  <span className="text-lime">✦</span>
+                <li key={item} className="flex gap-3 text-sm text-soft">
+                  <span className="text-accent">✦</span>
                   {item}
                 </li>
               ))}
             </ul>
             <ul className="mt-6 flex flex-wrap gap-2">
               {project.tech.map((t) => (
-                <li key={t} className="rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-400">{t}</li>
+                <li key={t} className="rounded-full border border-fg/10 px-3 py-1 text-xs text-muted">{t}</li>
               ))}
             </ul>
           </div>

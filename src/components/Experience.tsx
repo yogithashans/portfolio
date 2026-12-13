@@ -14,16 +14,16 @@ const Experience = () => (
           viewport={{ once: true }}
         >
           <div>
-            <p className="text-sm text-lime">{job.period}</p>
+            <p className="text-sm text-accent">{job.period}</p>
             <h3 className="mt-1 font-display text-xl font-semibold">{job.company}</h3>
-            <p className="text-sm text-zinc-500">{job.title}</p>
+            <p className="text-sm text-faint">{job.title}</p>
           </div>
           <div>
             <p className="font-medium">{job.summary}</p>
             <ul className="mt-3 space-y-2">
               {job.points.map((point) => (
-                <li key={point} className="flex gap-3 text-sm text-zinc-400">
-                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-zinc-500" />
+                <li key={point} className="flex gap-3 text-sm text-muted">
+                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-faint" />
                   {point}
                 </li>
               ))}
